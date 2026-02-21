@@ -1,0 +1,25 @@
+! ------------------------------------------------
+! NetSentinel: WAN Routers Configuration
+! ------------------------------------------------
+
+! --- R2-PATH-A (Primary ISP Link) ---
+enable
+configure terminal
+hostname R2-PATH-A
+interface GigabitEthernet0/0
+ ! Connects to R1-CORE
+ ip address 10.1.1.2 255.255.255.0
+ no shutdown
+exit
+exit
+
+! --- R3-PATH-B (Backup ISP Link) ---
+enable
+configure terminal
+hostname R3-PATH-B
+interface GigabitEthernet0/0
+ ! Connects to R1-CORE
+ ip address 10.2.2.2 255.255.255.0
+ no shutdown
+exit
+exit

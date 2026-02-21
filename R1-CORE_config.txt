@@ -1,0 +1,29 @@
+! ------------------------------------------------
+! NetSentinel: R1-CORE Master Configuration Script
+! ------------------------------------------------
+
+! 1. HIGH AVAILABILITY ROUTING (Floating Static Routes)
+ip route 8.8.8.8 255.255.255.255 10.1.1.2
+ip route 8.8.8.8 255.255.255.255 10.2.2.2 10
+
+! 2. CAMPUS DHCP SERVER CONFIGURATION
+ip dhcp excluded-address 192.168.1.1 192.168.1.10
+ip dhcp pool KIRKUK_CAMPUS
+ network 192.168.1.0 255.255.255.0
+ default-router 192.168.1.1
+ dns-server 8.8.8.8
+ exit
+
+! 3. INFRASTRUCTURE SECURITY & ACCESS CONTROL
+enable secret admin123
+
+! Define ACL to only allow the IT-ADMIN PC (192.168.1.20)
+access-list 10 permit host 192.168.1.20
+access-list 10 deny any
+
+! Apply ACL to remote access (Telnet) lines
+line vty 0 4
+ password cisco
+ login
+ access-class 10 in
+ exit

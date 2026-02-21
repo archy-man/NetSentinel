@@ -1,0 +1,51 @@
+! ------------------------------------------------
+! NetSentinel: Network Verification & Testing Guide
+! ------------------------------------------------
+
+! ==========================================
+! SECTION 1: END-DEVICE TESTING (PCs/Laptops)
+! Open the "Command Prompt" on the desktop to run these.
+! ==========================================
+
+! Check if DHCP handed out the correct IP address:
+ipconfig
+
+! Test basic connectivity to the target server:
+ping 8.8.8.8
+
+! Test Continuous Ping (Used for the Failover test - watch it recover!):
+ping -t 8.8.8.8
+
+! Test Authorized Admin Access (Run from IT-ADMIN PC - IP 192.168.1.20):
+telnet 192.168.1.1
+! (Password is 'cisco')
+
+! Test Hacker Block (Run from Student-Laptop or Phone):
+telnet 192.168.1.1
+! (Should result in "Connection refused")
+
+
+! ==========================================
+! SECTION 2: ROUTER VERIFICATION (R1-CORE CLI)
+! Run these from the Router CLI (Privileged EXEC Mode)
+! ==========================================
+
+! Enter Admin Mode:
+enable
+! (Password is 'admin123')
+
+! 1. View all IP addresses assigned to the router ports:
+show ip interface brief
+
+! 2. View the Active Routing Table (Proves AD 1 is active):
+show ip route
+
+! 3. View the full configuration (Shows DHCP pools, ACLs, and Routes):
+show run
+! (Press Spacebar to scroll down through the output)
+
+! 4. View only the Cybersecurity Firewall rules (Access Lists):
+show access-lists
+
+! 5. View current DHCP leases given to laptops/phones:
+show ip dhcp binding
